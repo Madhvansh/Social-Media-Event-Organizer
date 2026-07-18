@@ -1,2 +1,21 @@
 .gitignore
 rm/
+
+# Java build output
+out/
+out-test/
+*.class
+.sources.txt
+.test-sources.txt
+
+# Local runtime state
+eventorganizer.data
+eventorganizer.prefs
+logs/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

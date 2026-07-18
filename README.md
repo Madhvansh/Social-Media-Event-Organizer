@@ -1,11 +1,28 @@
 [README](README.md) • [UML Diagrams](docs/UML.md) • [Presentation](OOPs%20Project%20Presentation.pdf)
 
-# Event Organizer
+# Social Media Event Organizer
 
-A Java desktop application I built for managing social events, friends, and
-invitations. Users can register, create public or private events, invite friends,
-RSVP, and view notifications and activity reports. The UI is built with Swing and
-FlatLaf and all data lives in memory.
+[![CI](https://github.com/Madhvansh/Social-Media-Event-Organizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Madhvansh/Social-Media-Event-Organizer/actions/workflows/ci.yml)
+[![Java 11+](https://img.shields.io/badge/Java-11%2B-007396?logo=openjdk)](https://adoptium.net/)
+[![Tests](https://img.shields.io/badge/JUnit-71%20tests-25A162?logo=junit5)](test/)
+
+A Java Swing miniature social network for organising events. Users can register,
+connect as friends, create public or private events, send invitations, RSVP,
+receive notifications, persist local state, and inspect activity reports.
+
+This was built as a three-person object-oriented programming project by
+[Madhvansh Choksi](https://github.com/Madhvansh),
+[Mahi Mittal](https://github.com/Mahi242005), and
+[Arshika Sharma](https://github.com/ArshikaSharma). The repository also records
+additional public GitHub contributions; see [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+**[Run the app](#how-to-run)** · **[View the architecture](docs/UML.md)** ·
+**[Read the 37-slide presentation](OOPs%20Project%20Presentation.pdf)** ·
+**[Contribute](CONTRIBUTING.md)**
+
+> This is a local desktop reference project, not a hosted social-media publishing
+> or marketing service. It uses synthetic seeded accounts and stores data on the
+> local machine.
 
 ---
 
@@ -730,5 +747,6 @@ the data store directly.
   the data store running in the app. It saves and loads to a file (`eventorganizer.data`)
   on startup and shutdown, so accounts and events survive between runs.
 
-- I included 68 JUnit tests in `test/com/eventorganizer/` that cover the model
-  behaviour and service logic.
+- The repository includes 71 JUnit tests in `test/com/eventorganizer/` covering
+  model invariants, authentication, events, friendships, invitations, RSVPs,
+  notifications, persistence-facing behaviour, and reports.

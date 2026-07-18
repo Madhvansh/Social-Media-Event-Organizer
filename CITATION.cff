@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you reference this project, please cite the software and its co-authors."
+title: "Social Media Event Organizer"
+type: software
+authors:
+  - family-names: Choksi
+    given-names: Madhvansh
+  - family-names: Mittal
+    given-names: Mahi
+  - family-names: Sharma
+    given-names: Arshika
+repository-code: "https://github.com/Madhvansh/Social-Media-Event-Organizer"
+url: "https://github.com/Madhvansh/Social-Media-Event-Organizer"
+abstract: >-
+  A Java Swing miniature social network for organising public and private
+  events, invitations, RSVPs, friendships, notifications, and activity reports.
