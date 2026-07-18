@@ -13,6 +13,10 @@ import javax.swing.UIManager;
 
 public class Main {
     public static void main(String[] args) {
+        if (handleCommandLine(args)) {
+            return;
+        }
+
         LogConfig.init();
         ShutdownHook.install();
 
@@ -39,5 +43,27 @@ public class Main {
         }
 
         new App().start();
+    }
+
+    private static boolean handleCommandLine(String[] args) {
+        if (args.length == 0) {
+            return false;
+        }
+
+        if ("--version".equals(args[0])) {
+            Package appPackage = Main.class.getPackage();
+            String version = appPackage == null ? null : appPackage.getImplementationVersion();
+            System.out.println("Social Media Event Organizer "
+                    + (version == null ? "development" : version));
+            return true;
+        }
+
+        if ("--help".equals(args[0]) || "-h".equals(args[0])) {
+            System.out.println("Usage: java -jar social-media-event-organizer.jar [--help | --version]");
+            System.out.println("Run without arguments to open the desktop application.");
+            return true;
+        }
+
+        return false;
     }
 }

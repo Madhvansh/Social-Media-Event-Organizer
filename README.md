@@ -28,6 +28,25 @@ additional public GitHub contributions; see [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## How to Run
 
+### Download a release (recommended)
+
+[Download the latest ZIP](https://github.com/Madhvansh/Social-Media-Event-Organizer/releases/latest/download/social-media-event-organizer.zip),
+extract it, and launch the app. The [release page](https://github.com/Madhvansh/Social-Media-Event-Organizer/releases/latest)
+contains the standalone JAR, checksums, and release notes.
+
+```text
+Windows:       double-click run.bat
+macOS/Linux:   bash run.sh
+Any platform:  java -jar social-media-event-organizer.jar
+```
+
+Java 11 or newer is required. The ZIP includes the optional FlatLaf theme and a
+`SHA256SUMS.txt` file is published beside it for integrity verification. A
+standalone JAR is also available; without the ZIP's `lib/` directory it uses the
+operating system look and feel.
+
+### Build from source
+
 ```bash
 # Git Bash (Unix-like shell)
 ./build.sh

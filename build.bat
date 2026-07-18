@@ -33,7 +33,7 @@ if "!FOUND!"=="0" (
     exit /b 1
 )
 
-javac -d out -cp "lib\*" @.sources.txt
+javac --release 11 -d out -cp "lib\*" @.sources.txt
 set BUILD_RC=%errorlevel%
 del .sources.txt
 
@@ -50,3 +50,4 @@ if exist lib\fonts (
 
 echo Build OK -^> out\
 endlocal
+exit /b 0
