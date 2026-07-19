@@ -2,6 +2,19 @@
 
 This project is plain Java + Swing — no Maven, Gradle, or external installer.
 
+## Downloaded release
+
+[Download and extract the latest ZIP](https://github.com/Madhvansh/Social-Media-Event-Organizer/releases/latest/download/social-media-event-organizer.zip).
+Then run `run.bat` on Windows or `bash run.sh` on macOS/Linux. You can also run
+`java -jar social-media-event-organizer.jar` directly. Checksums and release
+notes are on the [release page](https://github.com/Madhvansh/Social-Media-Event-Organizer/releases/latest).
+
+The release also provides a standalone JAR and `SHA256SUMS.txt`. The ZIP is
+recommended because it includes FlatLaf for the intended theme; the standalone
+JAR remains functional with the operating system look and feel.
+
+The remaining instructions are for a source checkout.
+
 ## Prerequisites
 
 - **JDK 11 or newer** on the `PATH` (so `javac --version` and `java --version`

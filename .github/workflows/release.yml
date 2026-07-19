@@ -1,0 +1,109 @@
+name: Release package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version, such as 1.0.0-rc1
+        required: true
+        default: dev
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  package:
+    name: Build tested desktop package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Resolve and validate version
+        id: version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="$INPUT_VERSION"
+          fi
+          if [[ ! "$version" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]; then
+            echo "Invalid package version: $version" >&2
+            exit 2
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build production classes
+        run: bash build.sh
+
+      - name: Run tests
+        run: bash test.sh
+
+      - name: Build JAR and ZIP
+        run: bash package.sh "${{ steps.version.outputs.value }}"
+
+      - name: Verify checksums and archive
+        shell: bash
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          jar --list --file social-media-event-organizer.zip >/dev/null
+          mkdir smoke
+          cd smoke
+          jar --extract --file ../social-media-event-organizer.zip
+          java -jar "social-media-event-organizer-${{ steps.version.outputs.value }}/social-media-event-organizer.jar" --version
+
+      - name: Upload verified package
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-media-event-organizer-${{ steps.version.outputs.value }}
+          path: |
+            dist/social-media-event-organizer.jar
+            dist/social-media-event-organizer.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  release:
+    name: Attach package to tagged release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download verified package
+        uses: actions/download-artifact@v4
+        with:
+          name: social-media-event-organizer-${{ needs.package.outputs.version }}
+          path: release-artifacts
+
+      - name: Create release or replace its package files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release-artifacts/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release-artifacts/* \
+              --verify-tag \
+              --generate-notes \
+              --title "Social Media Event Organizer $GITHUB_REF_NAME"
+          fi

@@ -4,6 +4,7 @@ rm/
 # Java build output
 out/
 out-test/
+dist/
 *.class
 .sources.txt
 .test-sources.txt
