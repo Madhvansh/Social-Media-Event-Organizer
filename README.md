@@ -5,6 +5,7 @@
 [![CI](https://github.com/Madhvansh/Social-Media-Event-Organizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Madhvansh/Social-Media-Event-Organizer/actions/workflows/ci.yml)
 [![Java 11+](https://img.shields.io/badge/Java-11%2B-007396?logo=openjdk)](https://adoptium.net/)
 [![Tests](https://img.shields.io/badge/JUnit-71%20tests-25A162?logo=junit5)](test/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A Java Swing miniature social network for organising events. Users can register,
 connect as friends, create public or private events, send invitations, RSVP,
